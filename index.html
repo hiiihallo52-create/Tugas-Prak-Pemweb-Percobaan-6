@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Dashboard 🌤️</title>
+
+    <!-- TAILWIND CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- CUSTOM TAILWIND CONFIG -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        softpink: "#ffe5f1",
+                        softblue: "#dbefff",
+                        cardbg: "rgba(255,255,255,0.65)"
+                    },
+                    backdropBlur: {
+                        xs: "3px",
+                    }
+                }
+            }
+        }
+    </script>
+
+</head>
+
+<body class="min-h-screen p-6 bg-gradient-to-br from-softblue via-white to-softpink">
+
+    <div class="max-w-4xl mx-auto">
+
+        <h1 class="text-4xl font-bold text-center mb-6">Weather Dashboard 🌤️</h1>
+
+        <!-- SEARCH -->
+        <div class="flex justify-center gap-3 mb-6">
+            <input id="cityInput" 
+                class="w-2/3 p-3 rounded-xl shadow-lg outline-none"
+                placeholder="Search city..." />
+
+            <button onclick="fetchWeather(document.getElementById('cityInput').value)" 
+                class="px-5 py-3 bg-blue-500 text-white rounded-xl shadow-md">
+                Search
+            </button>
+        </div>
+
+        <!-- CURRENT WEATHER CARD -->
+        <div class="flex justify-between p-6 rounded-3xl shadow-xl bg-cardbg backdrop-blur-xl mb-6">
+
+            <!-- Left -->
+            <div>
+                <h2 id="cityName" class="text-2xl font-semibold">—</h2>
+                <p id="dateTime" class="text-gray-500">—</p>
+
+                <p id="temperature" class="text-6xl font-bold my-4">—°C</p>
+
+                <p id="condition" class="text-lg mb-4">—</p>
+
+                <p class="text-gray-600">Humidity: <span id="humidity">—%</span></p>
+                <p class="text-gray-600">Wind: <span id="wind">— km/h</span></p>
+            </div>
+
+            <!-- Right -->
+            <img id="weatherIcon" class="w-36 h-36" src="" />
+        </div>
+
+        <h2 class="text-2xl font-semibold mb-3">5-Day Forecast</h2>
+
+        <div id="forecastContainer" class="grid grid-cols-5 gap-4"></div>
+
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
